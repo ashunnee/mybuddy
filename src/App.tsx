@@ -1,12 +1,34 @@
+
 import { AppShell } from "./components/layout/AppShell.tsx";
 import { ConversationWorkspace } from "./components/conversation/ConversationWorkspace.tsx";
 import { ConversationsView } from "./components/workspace/ConversationsView.tsx";
 import { SectionPlaceholder } from "./components/workspace/SectionPlaceholder.tsx";
+import { AuthScreen } from "./components/auth/AuthScreen.tsx";
+import { useAuth } from "./hooks/useAuth.ts";
 import { useWorkspace } from "./hooks/useWorkspace.ts";
 import { sectionCopy, workspaceTitle } from "./lib/navigation.ts";
 
 export default function App() {
+  const auth = useAuth();
   const workspace = useWorkspace();
+
+  if (auth.loading) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center bg-paper text-muted">
+        Loading Mybuddy...
+      </div>
+    );
+  }
+
+  if (!auth.user) {
+    return (
+      <AuthScreen
+        onLogin={auth.login}
+        onRegister={auth.register}
+      />
+    );
+  }
+
   const title = workspaceTitle(
     workspace.section,
     workspace.current.title,
@@ -14,6 +36,7 @@ export default function App() {
   );
 
   let content;
+
   if (workspace.section === "conversation") {
     content = (
       <ConversationWorkspace
