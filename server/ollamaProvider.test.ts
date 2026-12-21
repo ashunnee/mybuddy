@@ -69,6 +69,7 @@ test("sends a structured schema locally without an API key", async () => {
   assert.equal(format.json_schema.name, "mybuddy_response");
   assert.equal(format.json_schema.schema.additionalProperties, false);
   assert.ok(format.json_schema.schema.required.includes("tradeoffs"));
+  assert.ok(format.json_schema.schema.required.includes("memoryCandidates"));
   assert.equal(headers.has("authorization"), false);
   assert.equal(result.provider, "ollama");
   assert.equal(result.model, DEFAULT_OLLAMA_MODEL);

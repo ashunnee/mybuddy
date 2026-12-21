@@ -27,6 +27,35 @@ const responseSchema = {
     nextActions: { type: "array", items: { type: "string" } },
     clarifyingQuestions: { type: "array", items: { type: "string" } },
     uncertainties: { type: "array", items: { type: "string" } },
+    memoryCandidates: {
+      type: "array",
+      maxItems: 3,
+      items: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          category: {
+            type: "string",
+            enum: [
+              "background",
+              "experience",
+              "skills",
+              "ambitions",
+              "interests",
+              "business",
+              "strengths",
+              "constraints",
+              "preferences",
+              "working_patterns",
+              "goals",
+            ],
+          },
+          content: { type: "string" },
+          evidenceQuote: { type: "string" },
+        },
+        required: ["category", "content", "evidenceQuote"],
+      },
+    },
   },
   required: [
     "text",
@@ -40,6 +69,7 @@ const responseSchema = {
     "nextActions",
     "clarifyingQuestions",
     "uncertainties",
+    "memoryCandidates",
   ],
 } as const;
 

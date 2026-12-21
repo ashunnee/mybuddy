@@ -31,6 +31,7 @@ function modelContent(
     nextActions: ["Speak with five potential customers this week."],
     clarifyingQuestions: [],
     uncertainties: ["The target customer and current evidence are unknown."],
+    memoryCandidates: [],
     ...overrides,
   });
 }
@@ -168,7 +169,69 @@ test("preserves supplied context order and includes the current message", async 
       { role: "user", content: input.message },
     ],
   );
-  assert.match(received?.systemPrompt ?? "", /persistent memory/);
+  assert.match(received?.systemPrompt ?? "", /confirmed founder context/i);
+});
+
+test("passes confirmed founder memory to the provider as context", async () => {
+  let received: ProviderRequest | undefined;
+  const output = await new MybuddyEngine(
+    createProvider(modelContent(), (request) => {
+      received = request;
+    }),
+  ).run({
+    ...input,
+    founderContext: {
+      memories: [
+        {
+          category: "constraints",
+          content: "The founder has two hours a week to test this.",
+        },
+      ],
+      projects: [],
+      tasks: [],
+      decisions: [],
+    },
+  });
+
+  assert.equal(output.status, "completed");
+  assert.match(
+    received?.systemPrompt ?? "",
+    /The founder has two hours a week to test this/,
+  );
+});
+
+test("keeps memory suggestions only when backed by an exact founder quote", async () => {
+  const output = await new MybuddyEngine(
+    createProvider(
+      modelContent({
+        memoryCandidates: [
+          {
+            category: "constraints",
+            content: "The founder has two hours a week to test the idea.",
+            evidenceQuote: "I only have two hours a week.",
+          },
+          {
+            category: "skills",
+            content: "The founder is a software engineer.",
+            evidenceQuote: "I have ten years of management experience.",
+          },
+        ],
+      }),
+    ),
+  ).run({
+    ...input,
+    message: "I only have two hours a week.",
+  });
+
+  assert.equal(output.status, "completed");
+  if (output.status !== "completed") return;
+  assert.deepEqual(output.response.memoryCandidates, [
+    {
+      category: "constraints",
+      content: "The founder has two hours a week to test the idea.",
+      evidenceQuote: "I only have two hours a week.",
+    },
+  ]);
 });
 
 test("rejects malformed or incomplete model output without returning it", async () => {

@@ -16,10 +16,57 @@ export type ConversationContextMessage = {
   content: string;
 };
 
+export type MemoryCategory =
+  | "background"
+  | "experience"
+  | "skills"
+  | "ambitions"
+  | "interests"
+  | "business"
+  | "strengths"
+  | "constraints"
+  | "preferences"
+  | "working_patterns"
+  | "goals";
+
+export type FounderMemoryContext = {
+  category: MemoryCategory;
+  content: string;
+};
+
+export type FounderContext = {
+  memories: readonly FounderMemoryContext[];
+  projects: readonly {
+    name: string;
+    summary: string;
+    status: "active" | "paused" | "completed";
+  }[];
+  tasks: readonly {
+    title: string;
+    status: "ready" | "in_progress" | "blocked";
+    dueAt?: string;
+  }[];
+  decisions: readonly {
+    problem: string;
+    chosenOption: string;
+    rationale: string;
+    status: "active" | "reconsider" | "completed";
+    expectedOutcome: string;
+    actualOutcome?: string;
+  }[];
+};
+
+export type MemoryCandidate = {
+  category: MemoryCategory;
+  content: string;
+  evidenceQuote: string;
+};
+
 export type EngineInput = {
   conversationId: string;
   message: string;
   context?: readonly ConversationContextMessage[];
+  founderContext?: FounderContext;
 };
 
 export type MybuddyResponse = {
@@ -34,6 +81,7 @@ export type MybuddyResponse = {
   nextActions: string[];
   clarifyingQuestions: string[];
   uncertainties: string[];
+  memoryCandidates: MemoryCandidate[];
   metadata: {
     provider: string;
     model: string;

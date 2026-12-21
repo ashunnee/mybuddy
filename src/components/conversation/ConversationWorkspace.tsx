@@ -8,6 +8,7 @@ type ConversationWorkspaceProps = {
   title: string;
   messages: readonly ChatMessage[];
   draft: string;
+  isSending: boolean;
   onDraftChange: (value: string) => void;
   onSend: (content: string) => void;
   onPrompt: (prompt: string) => void;
@@ -17,6 +18,7 @@ export function ConversationWorkspace({
   title,
   messages,
   draft,
+  isSending,
   onDraftChange,
   onSend,
   onPrompt,
@@ -62,6 +64,7 @@ export function ConversationWorkspace({
           <MessageInput
             draft={draft}
             inputRef={inputRef}
+            disabled={isSending}
             onDraftChange={onDraftChange}
             onSend={onSend}
           />

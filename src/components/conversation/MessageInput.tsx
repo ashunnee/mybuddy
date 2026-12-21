@@ -7,6 +7,7 @@ type MessageInputProps = {
   inputRef: RefObject<HTMLTextAreaElement | null>;
   onDraftChange: (value: string) => void;
   onSend: (content: string) => void;
+  disabled?: boolean;
 };
 
 export function MessageInput({
@@ -14,8 +15,9 @@ export function MessageInput({
   inputRef,
   onDraftChange,
   onSend,
+  disabled = false,
 }: MessageInputProps) {
-  const canSend = draft.trim().length > 0;
+  const canSend = draft.trim().length > 0 && !disabled;
 
   function submit() {
     onSend(draft);
@@ -45,6 +47,7 @@ export function MessageInput({
           rows={2}
           maxLength={4000}
           value={draft}
+          disabled={disabled}
           onChange={(event) => onDraftChange(event.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Describe the idea or decision you want to test."
@@ -59,8 +62,10 @@ export function MessageInput({
           <Icon name="send" />
         </Button>
       </div>
-      <p className="mt-2 text-sm text-muted">
-        Enter to send. Shift+Enter for a new line. Messages stay in this session.
+      <p className="mt-2 text-sm text-muted" role="status">
+        {disabled
+          ? "Mybuddy is thinking..."
+          : "Enter to send. Shift+Enter for a new line."}
       </p>
     </form>
   );

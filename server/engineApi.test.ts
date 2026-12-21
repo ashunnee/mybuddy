@@ -23,6 +23,7 @@ const response: MybuddyResponse = {
   nextActions: ["Interview five potential customers."],
   clarifyingQuestions: [],
   uncertainties: [],
+  memoryCandidates: [],
   metadata: { provider: "mock", model: "test-model" },
 };
 

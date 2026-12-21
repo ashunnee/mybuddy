@@ -16,15 +16,28 @@ export function MessageList({ messages }: MessageListProps) {
   return (
     <ol className="flex flex-col gap-4 py-8" aria-label="Messages">
       {messages.map((message) => (
-        <li key={message.id} className="flex justify-end">
-          <article className="max-w-[85%] rounded-2xl bg-ink px-4 py-3 text-panel">
-            <p className="sr-only">You</p>
+        <li
+          key={message.id}
+          className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
+        >
+          <article className={`max-w-[90%] rounded-2xl px-4 py-3 ${
+            message.role === "user"
+              ? "bg-ink text-panel"
+              : "border border-line bg-paper text-ink"
+          }`}>
+            <p className="sr-only">
+              {message.role === "user" ? "You" : "Mybuddy"}
+            </p>
             <p className="text-sm leading-relaxed wrap-break-word whitespace-pre-wrap">
               {message.content}
             </p>
             <time
               dateTime={new Date(message.createdAt).toISOString()}
-              className="mt-1.5 block text-right text-xs text-panel/70"
+              className={`mt-1.5 block text-xs ${
+                message.role === "user"
+                  ? "text-right text-panel/70"
+                  : "text-muted"
+              }`}
             >
               {formatTimestamp(message.createdAt)}
             </time>

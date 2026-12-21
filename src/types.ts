@@ -1,3 +1,5 @@
+import type { EngineError, MybuddyResponse } from "./engine/contracts.ts";
+
 export type SectionId =
   | "conversation"
   | "conversations"
@@ -21,8 +23,11 @@ export type IconName =
 
 export type ChatMessage = {
   id: string;
+  role: "user" | "assistant";
   content: string;
   createdAt: number;
+  response?: MybuddyResponse;
+  error?: EngineError;
 };
 
 export type Conversation = {

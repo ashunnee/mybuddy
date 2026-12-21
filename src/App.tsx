@@ -43,6 +43,7 @@ export default function App() {
         title={title}
         messages={workspace.current.messages}
         draft={workspace.draft}
+        isSending={workspace.isSending}
         onDraftChange={workspace.setDraft}
         onSend={workspace.sendMessage}
         onPrompt={workspace.applyPrompt}
