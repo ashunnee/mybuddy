@@ -8,6 +8,8 @@ type ConversationWorkspaceProps = {
   title: string;
   messages: readonly ChatMessage[];
   draft: string;
+  sending: boolean;
+  sendError: string | null;
   onDraftChange: (value: string) => void;
   onSend: (content: string) => void;
   onPrompt: (prompt: string) => void;
@@ -17,6 +19,8 @@ export function ConversationWorkspace({
   title,
   messages,
   draft,
+  sending,
+  sendError,
   onDraftChange,
   onSend,
   onPrompt,
@@ -52,8 +56,13 @@ export function ConversationWorkspace({
           {messages.length === 0 ? (
             <WelcomeScreen onPrompt={handlePrompt} />
           ) : (
-            <MessageList messages={messages} />
+            <MessageList messages={messages} sending={sending} />
           )}
+          {sendError ? (
+            <p className="mb-4 rounded-xl border border-line bg-panel px-4 py-3 text-sm text-ink" role="alert">
+              {sendError}
+            </p>
+          ) : null}
         </div>
       </div>
 
@@ -64,6 +73,7 @@ export function ConversationWorkspace({
             inputRef={inputRef}
             onDraftChange={onDraftChange}
             onSend={onSend}
+            disabled={sending}
           />
         </div>
       </div>
