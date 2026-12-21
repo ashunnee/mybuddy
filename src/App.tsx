@@ -1,4 +1,3 @@
-
 import { AppShell } from "./components/layout/AppShell.tsx";
 import { ConversationWorkspace } from "./components/conversation/ConversationWorkspace.tsx";
 import { ConversationsView } from "./components/workspace/ConversationsView.tsx";
@@ -43,6 +42,8 @@ export default function App() {
         title={title}
         messages={workspace.current.messages}
         draft={workspace.draft}
+        sending={workspace.sending}
+        sendError={workspace.sendError}
         onDraftChange={workspace.setDraft}
         onSend={workspace.sendMessage}
         onPrompt={workspace.applyPrompt}
