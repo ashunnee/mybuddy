@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Conversation, SectionId } from "../types.ts";
+import type { EngineOutput } from "../engine/contracts.ts";
 
 function createId(): string {
   return crypto.randomUUID();
@@ -26,6 +27,8 @@ export function useWorkspace() {
   const [history, setHistory] = useState<Conversation[]>([]);
   const [draft, setDraft] = useState("");
   const [navOpen, setNavOpen] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
 
   const conversations = useMemo(() => {
     const list =
@@ -53,6 +56,7 @@ export function useWorkspace() {
     });
     setCurrent(emptyConversation());
     setDraft("");
+    setSendError(null);
     setSection("conversation");
     setNavOpen(false);
   }
@@ -74,26 +78,85 @@ export function useWorkspace() {
     });
     setCurrent(selected);
     setDraft("");
+    setSendError(null);
     setSection("conversation");
     setNavOpen(false);
   }
 
-  function sendMessage(content: string) {
+  async function sendMessage(content: string) {
     const trimmed = content.trim();
-    if (!trimmed) return;
+    if (!trimmed || sending) return;
 
-    const now = Date.now();
+    const conversationId = current.id;
+    const userMessage = {
+      id: createId(),
+      role: "user" as const,
+      content: trimmed,
+      createdAt: Date.now(),
+    };
+    const context = current.messages.slice(-20).map(({ role, content }) => ({
+      role,
+      content,
+    }));
+
+    setSending(true);
+    setSendError(null);
     setCurrent((prev) => ({
       ...prev,
       title: prev.messages.length === 0 ? titleFrom(trimmed) : prev.title,
-      updatedAt: now,
-      messages: [
-        ...prev.messages,
-        { id: createId(), content: trimmed, createdAt: now },
-      ],
+      updatedAt: userMessage.createdAt,
+      messages: [...prev.messages, userMessage],
     }));
     setDraft("");
     setSection("conversation");
+
+    try {
+      const result = await fetch("/api/engine", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          conversationId,
+          message: trimmed,
+          context,
+        }),
+      });
+      const output = (await result.json()) as EngineOutput;
+
+      if (!result.ok || output.status === "failed") {
+        const message =
+          output.status === "failed"
+            ? output.error.message
+            : "Mybuddy could not complete the request. Please try again.";
+        throw new Error(message);
+      }
+
+      if (output.response) {
+        setCurrent((prev) => {
+          if (prev.id !== conversationId) return prev;
+          return {
+            ...prev,
+            updatedAt: Date.now(),
+            messages: [
+              ...prev.messages,
+              {
+                id: createId(),
+                role: "assistant",
+                content: output.response.text,
+                createdAt: Date.now(),
+              },
+            ],
+          };
+        });
+      }
+    } catch (error) {
+      setSendError(
+        error instanceof Error
+          ? error.message
+          : "Mybuddy could not connect to the reasoning engine. Try again.",
+      );
+    } finally {
+      setSending(false);
+    }
   }
 
   function applyPrompt(prompt: string) {
@@ -109,6 +172,8 @@ export function useWorkspace() {
     draft,
     setDraft,
     navOpen,
+    sending,
+    sendError,
     openNav,
     closeNav,
     openSection,
