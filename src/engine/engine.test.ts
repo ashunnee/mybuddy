@@ -172,6 +172,20 @@ test("preserves supplied context order and includes the current message", async 
   assert.match(received?.systemPrompt ?? "", /confirmed founder context/i);
 });
 
+test("routes through finance capability guidance without replacing AI reasoning", async () => {
+  let received: ProviderRequest | undefined;
+  const output = await new MybuddyEngine(
+    createProvider(modelContent(), (request) => {
+      received = request;
+    }),
+  ).run({ ...input, message: "How should I set pricing and check gross margin?" });
+
+  assert.equal(output.status, "completed");
+  if (output.status !== "completed") return;
+  assert.ok(output.response.capabilities.includes("finance"));
+  assert.match(received?.systemPrompt ?? "", /unit economics, costs, pricing/i);
+});
+
 test("passes confirmed founder memory to the provider as context", async () => {
   let received: ProviderRequest | undefined;
   const output = await new MybuddyEngine(

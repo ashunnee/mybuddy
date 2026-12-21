@@ -7,6 +7,17 @@ const approaches = new Set([
   "CHALLENGE",
   "EXPLORE",
 ]);
+const capabilities = new Set([
+  "business_strategy",
+  "market_research",
+  "finance",
+  "marketing_sales",
+  "operations",
+  "product_management",
+  "risk_analysis",
+  "business_development",
+  "problem_solving",
+]);
 const arrayFields = [
   "observations",
   "assumptions",
@@ -36,6 +47,10 @@ function isStructuredResponse(value) {
     response.text.trim().length > 0 &&
     typeof response.approach === "string" &&
     approaches.has(response.approach) &&
+    Array.isArray(response.capabilities) &&
+    response.capabilities.length > 0 &&
+    response.capabilities.length <= 3 &&
+    response.capabilities.every((item) => capabilities.has(item)) &&
     typeof response.understoodIntent === "string" &&
     response.understoodIntent.trim().length > 0 &&
     arrayFields.every((field) => isStringArray(response[field])) &&

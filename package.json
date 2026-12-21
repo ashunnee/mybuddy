@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test:engine": "node --test src/engine/engine.test.ts server/ollamaProvider.test.ts server/engineApi.test.ts",
+    "test:engine": "node --test src/engine/engine.test.ts src/engine/workflows/workflowRunner.test.ts src/lib/workspaceContext.test.ts server/ollamaProvider.test.ts server/engineApi.test.ts",
     "smoke:ollama": "node scripts/ollama-smoke-test.mjs",
     "preview": "vite preview"
   },

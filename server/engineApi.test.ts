@@ -14,6 +14,7 @@ import {
 const response: MybuddyResponse = {
   text: "Start with a small customer interview test.",
   approach: "ADVISE",
+  capabilities: ["market_research"],
   understoodIntent: "Choose an initial validation step.",
   observations: [],
   assumptions: [],

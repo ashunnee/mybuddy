@@ -1,9 +1,13 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import type { EngineErrorCode, EngineInput } from "../src/engine/contracts.ts";
+import {
+  MAX_ENGINE_REQUEST_BYTES,
+  type EngineErrorCode,
+  type EngineInput,
+} from "../src/engine/contracts.ts";
 import { MybuddyEngine } from "../src/engine/engine.ts";
 
 export const ENGINE_API_PATH = "/api/engine";
-export const MAX_ENGINE_REQUEST_BYTES = 32 * 1024;
+export { MAX_ENGINE_REQUEST_BYTES } from "../src/engine/contracts.ts";
 export const ENGINE_REQUESTS_PER_MINUTE = 12;
 
 const RATE_LIMIT_WINDOW_MS = 60_000;

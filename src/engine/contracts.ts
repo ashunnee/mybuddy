@@ -1,8 +1,10 @@
 export const MAX_ENGINE_MESSAGE_LENGTH = 4000;
 export const MAX_CONTEXT_MESSAGES = 20;
 export const MAX_CONTEXT_CHARACTERS = 12000;
-export const MAX_CONTEXT_INPUT_CHARACTERS = 24000;
+export const MAX_CONTEXT_INPUT_CHARACTERS = 12000;
 export const MAX_CONTEXT_SENT_MESSAGES = 10;
+export const MAX_FOUNDER_CONTEXT_CHARACTERS = 8000;
+export const MAX_ENGINE_REQUEST_BYTES = 32 * 1024;
 
 export type ResponseApproach =
   | "ASK"
@@ -10,6 +12,17 @@ export type ResponseApproach =
   | "ANALYSE"
   | "CHALLENGE"
   | "EXPLORE";
+
+export type CapabilityId =
+  | "business_strategy"
+  | "market_research"
+  | "finance"
+  | "marketing_sales"
+  | "operations"
+  | "product_management"
+  | "risk_analysis"
+  | "business_development"
+  | "problem_solving";
 
 export type ConversationContextMessage = {
   role: "user" | "assistant";
@@ -72,6 +85,7 @@ export type EngineInput = {
 export type MybuddyResponse = {
   text: string;
   approach: ResponseApproach;
+  capabilities: CapabilityId[];
   understoodIntent: string;
   observations: string[];
   assumptions: string[];

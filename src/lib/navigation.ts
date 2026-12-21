@@ -23,6 +23,7 @@ export const navGroups: readonly {
       { id: "research", label: "Research", icon: "search" },
       { id: "projects", label: "Projects", icon: "folder" },
       { id: "tasks", label: "Tasks", icon: "check" },
+      { id: "decisions", label: "Decisions", icon: "briefcase" },
     ],
   },
   {
@@ -34,13 +35,11 @@ export const navGroups: readonly {
 export const sectionCopy = {
   conversations: {
     title: "Conversations",
-    summary:
-      "Sessions from this tab stay here until you refresh or close it. Nothing is saved to an account.",
+    summary: "Your conversation history is saved locally in this signed-in account's browser workspace.",
   },
   business: {
     title: "My Business",
-    summary:
-      "The company profile, offer, customers, and the assumptions you are willing to test will live here.",
+    summary: "Review confirmed founder context and approve or correct memory suggestions from conversations.",
   },
   research: {
     title: "Research",
@@ -54,13 +53,15 @@ export const sectionCopy = {
   },
   tasks: {
     title: "Tasks",
-    summary:
-      "Concrete next actions will be tracked here once a plan is ready to execute.",
+    summary: "Approve recommendations as tasks, track progress, and complete prerequisites in order.",
+  },
+  decisions: {
+    title: "Decisions",
+    summary: "Record the chosen option and rationale, then compare expected outcomes with what happened.",
   },
   settings: {
     title: "Settings",
-    summary:
-      "Preferences for how Mybuddy challenges you, researches, and stays focused will be configured here.",
+    summary: "Preferences and privacy controls for this local workspace.",
   },
 } as const satisfies Record<
   Exclude<SectionId, "conversation">,

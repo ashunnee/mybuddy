@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import type { ChatMessage } from "../../types.ts";
+import type { ChatMessage, DecisionDraft } from "../../types.ts";
+import type { MybuddyResponse } from "../../engine/contracts.ts";
 import { MessageInput } from "./MessageInput.tsx";
 import { MessageList } from "./MessageList.tsx";
 import { WelcomeScreen } from "./WelcomeScreen.tsx";
@@ -7,21 +8,31 @@ import { WelcomeScreen } from "./WelcomeScreen.tsx";
 type ConversationWorkspaceProps = {
   title: string;
   messages: readonly ChatMessage[];
+  approvedMessageIds: ReadonlySet<string>;
   draft: string;
   isSending: boolean;
   onDraftChange: (value: string) => void;
   onSend: (content: string) => void;
   onPrompt: (prompt: string) => void;
+  onApproveActions: (response: MybuddyResponse, messageId: string) => void;
+  onRecordDecision: (
+    decision: DecisionDraft,
+    messageId: string,
+    approvedActions: readonly string[],
+  ) => void;
 };
 
 export function ConversationWorkspace({
   title,
   messages,
+  approvedMessageIds,
   draft,
   isSending,
   onDraftChange,
   onSend,
   onPrompt,
+  onApproveActions,
+  onRecordDecision,
 }: ConversationWorkspaceProps) {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const [promptNonce, setPromptNonce] = useState(0);
@@ -54,7 +65,12 @@ export function ConversationWorkspace({
           {messages.length === 0 ? (
             <WelcomeScreen onPrompt={handlePrompt} />
           ) : (
-            <MessageList messages={messages} />
+            <MessageList
+              messages={messages}
+              approvedMessageIds={approvedMessageIds}
+              onApproveActions={onApproveActions}
+              onRecordDecision={onRecordDecision}
+            />
           )}
         </div>
       </div>

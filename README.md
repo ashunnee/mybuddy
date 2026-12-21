@@ -1,8 +1,17 @@
 # Mybuddy
 
-Mybuddy is an AI co-founder workspace with a Vite frontend and a development-only server-side reasoning API.
+Mybuddy is an AI co-founder workspace with a Vite frontend, a central reasoning engine, and a development-only server-side reasoning API.
 
-The Stage 2 engine validates founder input, assembles a bounded recent conversation context, asks one local Ollama completion for a structured response, and validates that response before returning it. It does not provide persistent memory or perform external actions.
+The engine validates founder input, assembles bounded conversation and confirmed workspace context, routes requests through shared business-capability lenses, asks one local Ollama completion for a structured response, and validates that response before returning it. The model does not have external tools or perform actions.
+
+## Workspace data and capabilities
+
+- Conversations, founder memories, projects, tasks, and decisions persist in IndexedDB in the current browser profile. Records are partitioned by Firebase Auth user ID in the client store; they do not sync across devices and are not encrypted at rest.
+- Model-suggested memories remain unconfirmed until the founder approves them. Only confirmed memories are sent back as founder context; memories can be corrected or deleted in My Business.
+- Recommendations become tasks only after explicit approval. Action plans track dependencies and progress in order; a saved decision can include an approved plan, expected outcome, and review date.
+- The capability registry selects relevant analytical lenses for business strategy, research, finance, marketing/sales, operations, product/project management, risk, business development, and problem-solving. These are coordinated by the existing engine, not separate bots. Research is limited to material supplied by the founder; external browsing is not connected.
+- The engine exports a deterministic workflow runner that supports conditions, context-based branching, safe arithmetic operations, dependencies, explicit step approval, execution state, and retry after correcting input. Founder-approved task plans separately persist their progress and dependency state.
+- Local browser partitioning is not server-enforced user isolation. Do not store highly sensitive information here. Production sync, encryption, server authorization, and data-retention controls are not provided.
 
 ## Scripts
 

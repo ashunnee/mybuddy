@@ -8,6 +8,7 @@ type ConversationsViewProps = {
   conversations: readonly Conversation[];
   activeId: string;
   onOpen: (id: string) => void;
+  onDelete: (id: string) => void;
   onNewConversation: () => void;
 };
 
@@ -15,6 +16,7 @@ export function ConversationsView({
   conversations,
   activeId,
   onOpen,
+  onDelete,
   onNewConversation,
 }: ConversationsViewProps) {
   const copy = sectionCopy.conversations;
@@ -34,12 +36,12 @@ export function ConversationsView({
           {conversations.map((conversation) => {
             const count = conversation.messages.length;
             return (
-              <li key={conversation.id}>
+              <li key={conversation.id} className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={() => onOpen(conversation.id)}
                   aria-current={conversation.id === activeId ? "true" : undefined}
-                  className="flex w-full items-center justify-between gap-4 rounded-2xl border border-line bg-paper px-4 py-3 text-left hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-[current=true]:border-accent aria-[current=true]:bg-accent-soft"
+                  className="flex min-w-0 flex-1 items-center justify-between gap-4 rounded-2xl border border-line bg-paper px-4 py-3 text-left hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent aria-[current=true]:border-accent aria-[current=true]:bg-accent-soft"
                 >
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-medium text-ink">
@@ -56,6 +58,17 @@ export function ConversationsView({
                     {formatTimestamp(conversation.updatedAt)}
                   </time>
                 </button>
+                <Button
+                  variant="secondary"
+                  aria-label={`Delete ${conversation.title}`}
+                  onClick={() => {
+                    if (window.confirm("Delete this conversation from this browser?")) {
+                      onDelete(conversation.id);
+                    }
+                  }}
+                >
+                  Delete
+                </Button>
               </li>
             );
           })}
