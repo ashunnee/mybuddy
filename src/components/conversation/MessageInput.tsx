@@ -7,6 +7,7 @@ type MessageInputProps = {
   inputRef: RefObject<HTMLTextAreaElement | null>;
   onDraftChange: (value: string) => void;
   onSend: (content: string) => void;
+  disabled?: boolean;
 };
 
 export function MessageInput({
@@ -14,11 +15,12 @@ export function MessageInput({
   inputRef,
   onDraftChange,
   onSend,
+  disabled = false,
 }: MessageInputProps) {
-  const canSend = draft.trim().length > 0;
+  const canSend = draft.trim().length > 0 && !disabled;
 
   function submit() {
-    onSend(draft);
+    if (canSend) onSend(draft);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -45,10 +47,11 @@ export function MessageInput({
           rows={2}
           maxLength={4000}
           value={draft}
+          disabled={disabled}
           onChange={(event) => onDraftChange(event.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Describe the idea or decision you want to test."
-          className="max-h-40 min-h-12 flex-1 resize-none bg-transparent px-2 py-2 text-sm leading-relaxed text-ink outline-none placeholder:text-muted"
+          className="max-h-40 min-h-12 flex-1 resize-none bg-transparent px-2 py-2 text-sm leading-relaxed text-ink outline-none placeholder:text-muted disabled:opacity-60"
         />
         <Button
           type="submit"
@@ -60,7 +63,9 @@ export function MessageInput({
         </Button>
       </div>
       <p className="mt-2 text-sm text-muted">
-        Enter to send. Shift+Enter for a new line. Messages stay in this session.
+        {disabled
+          ? "Mybuddy is preparing a response…"
+          : "Enter to send. Shift+Enter for a new line. Messages stay in this session."}
       </p>
     </form>
   );
