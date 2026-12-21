@@ -1,0 +1,33 @@
+export type SectionId =
+  | "conversation"
+  | "conversations"
+  | "business"
+  | "research"
+  | "projects"
+  | "tasks"
+  | "settings";
+
+export type IconName =
+  | "plus"
+  | "messages"
+  | "briefcase"
+  | "search"
+  | "folder"
+  | "check"
+  | "settings"
+  | "menu"
+  | "close"
+  | "send";
+
+export type ChatMessage = {
+  id: string;
+  content: string;
+  createdAt: number;
+};
+
+export type Conversation = {
+  id: string;
+  title: string;
+  messages: ChatMessage[];
+  updatedAt: number;
+};
